@@ -7,7 +7,7 @@ import tailwindcss from '@tailwindcss/vite';
 // https://astro.build/config
 export default defineConfig({
   site: process.env.SITE_URL || 'https://cairnoss.github.io',
-  base: process.env.BASE_PATH || '/CairnOSS-org',
+  base: process.env.BASE_PATH || '/',
   integrations: [react()],
 
   vite: {

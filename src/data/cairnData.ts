@@ -125,9 +125,9 @@ export const PROJECTS: Project[] = [
 		icon: 'cpu',
 	},
 	{
-		id: 'cairnoss-org',
-		name: 'CairnOSS-org',
-		fullName: 'cairnoss/CairnOSS-org',
+		id: 'cairnoss-github-io',
+		name: 'cairnoss.github.io',
+		fullName: 'cairnoss/cairnoss.github.io',
 		category: 'Web & Platform',
 		status: 'Under Development',
 		description:
@@ -135,8 +135,8 @@ export const PROJECTS: Project[] = [
 		stack: ['TypeScript', 'Astro', 'CSS'],
 		stars: 0,
 		isPrivate: false,
-		githubUrl: 'https://github.com/cairnoss/CairnOSS-org',
-		homepageUrl: 'https://cairnoss.github.io/CairnOSS-org/',
+		githubUrl: 'https://github.com/cairnoss/cairnoss.github.io',
+		homepageUrl: 'https://cairnoss.github.io/',
 		icon: 'globe',
 	},
 	{
@@ -207,7 +207,7 @@ export const COMMUNITY_RESOURCES: CommunityResource[] = [
 		description:
 			'Propose new ideas, ask architectural questions, and share feedback directly with maintainers and contributors.',
 		label: 'Open Discussions',
-		href: 'https://github.com/cairnoss/CairnOSS-org/discussions',
+		href: 'https://github.com/cairnoss/cairnoss.github.io/discussions',
 		external: true,
 		iconKey: 'message-square',
 	},
