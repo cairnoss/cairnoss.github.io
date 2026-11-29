@@ -97,15 +97,15 @@ npx astro dev stop
 
 ## Deployment (GitHub Pages)
 
-Pushes to the `main` branch automatically build and publish the static site to **https://cairnoss.github.io/CairnOSS-org/** via [.github/workflows/deploy.yml](.github/workflows/deploy.yml):
+Pushes to the `main` branch automatically build and publish the static site to **https://cairnoss.github.io/** via [.github/workflows/deploy.yml](.github/workflows/deploy.yml):
 
 1. In your GitHub repository, open **Settings → Pages** and set **Source** to **GitHub Actions**.
 2. Push changes to `main` (or run **Actions → Deploy CairnOSS to GitHub Pages → Run workflow** manually).
-3. The workflow runs `actions/configure-pages@v5` so `SITE_URL` and `BASE_PATH` automatically match either `https://cairnoss.github.io/CairnOSS-org/` or a configured custom domain.
+3. The workflow runs `actions/configure-pages@v5` so `SITE_URL` and `BASE_PATH` automatically match either `https://cairnoss.github.io/` or a configured custom domain.
 
 ## SEO & Content Customization
 
-- **Deployment Domain**: Configured for `https://cairnoss.github.io/CairnOSS-org/`. Update `site`/`base` in [astro.config.mjs](astro.config.mjs), `Sitemap:` in [public/robots.txt](public/robots.txt), and subpath URLs in [public/site.webmanifest](public/site.webmanifest) if deploying under a different domain.
+- **Deployment Domain**: Configured for `https://cairnoss.github.io/`. Update `site`/`base` in [astro.config.mjs](astro.config.mjs), `Sitemap:` in [public/robots.txt](public/robots.txt), and URLs in [public/site.webmanifest](public/site.webmanifest) if deploying under a different domain.
 - **Projects, Blog Posts, Community Links & Tech Stack**: Edit [src/data/cairnData.ts](src/data/cairnData.ts) (`PROJECTS` mirrors [github.com/cairnoss](https://github.com/cairnoss) with `Under Development` status and is structured for future GitHub REST API integration).
 - **Brand Emblem & Favicon**: Replace [public/logo_transparent.png](public/logo_transparent.png) to update the navbar, hero strip, footer, Open Graph image, web manifest icon, and browser icon simultaneously.
 
