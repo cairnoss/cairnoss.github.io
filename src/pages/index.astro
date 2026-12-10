@@ -1,11 +1,11 @@
 ---
 import { CairnApp } from '../components/CairnApp';
-import { loadProjectVersions } from '../data/projectVersions';
+import { loadProjectCatalog } from '../data/githubProjects';
 import Layout from '../layouts/Layout.astro';
 
-const projectVersions = await loadProjectVersions();
+const projectCatalog = await loadProjectCatalog();
 ---
 
 <Layout>
-	<CairnApp client:load projectVersions={projectVersions} />
+	<CairnApp client:load projectCatalog={projectCatalog} />
 </Layout>

@@ -1,100 +1,16 @@
 import React, { useState } from 'react';
 import { motion } from 'framer-motion';
-import {
-	AppWindow,
-	ArrowUpRight,
-	BookOpen,
-	Cpu,
-	Globe,
-	Layers,
-	Lock,
-	Package,
-	Star,
-	Terminal,
-	Workflow,
-} from 'lucide-react';
-import {
-	GITHUB_ORG_URL,
-	PROJECT_CATEGORIES,
-	PROJECTS,
-	type ProjectCategory,
-	type ProjectIconKey,
-	type ProjectStatus,
-} from '../data/cairnData';
-import type { ProjectVersion } from '../data/projectVersions';
+import { ArrowUpRight, FolderGit2, Globe, Star } from 'lucide-react';
+import { GITHUB_ORG_URL } from '../data/cairnData';
+import type { ProjectCatalog } from '../data/githubProjects';
 import { GitHubIcon } from './TechIcons';
 
-function ProjectIcon({ icon }: { icon: ProjectIconKey }) {
-	const cls = 'h-4 w-4 text-[var(--accent)]';
-	switch (icon) {
-		case 'globe':
-			return <Globe className={cls} aria-hidden="true" />;
-		case 'terminal':
-			return <Terminal className={cls} aria-hidden="true" />;
-		case 'layers':
-			return <Layers className={cls} aria-hidden="true" />;
-		case 'app-window':
-			return <AppWindow className={cls} aria-hidden="true" />;
-		case 'workflow':
-			return <Workflow className={cls} aria-hidden="true" />;
-		case 'package':
-			return <Package className={cls} aria-hidden="true" />;
-		case 'cpu':
-			return <Cpu className={cls} aria-hidden="true" />;
-	}
-}
-
-function StatusBadge({ status }: { status: ProjectStatus }) {
-	if (status === 'Under Development') {
-		return (
-			<span
-				className="inline-flex shrink-0 items-center gap-1.5 rounded-full border px-2.5 py-0.5 font-mono text-[11px] font-medium"
-				style={{
-					color: 'var(--status-dev-text)',
-					backgroundColor: 'var(--status-dev-bg)',
-					borderColor: 'var(--status-dev-border)',
-				}}
-			>
-				<span className="h-1.5 w-1.5 rounded-full bg-amber-500" aria-hidden="true" />
-				{status}
-			</span>
-		);
-	}
-
-	const styles: Record<Exclude<ProjectStatus, 'Under Development'>, { dot: string; badge: string }> =
-		{
-			Active: {
-				dot: 'bg-emerald-400',
-				badge: 'border-emerald-500/25 bg-emerald-500/10 text-emerald-400',
-			},
-			Experimental: {
-				dot: 'bg-violet-400',
-				badge: 'border-violet-500/25 bg-violet-500/10 text-violet-400',
-			},
-			Archived: {
-				dot: 'bg-zinc-400',
-				badge: 'border-[var(--border-subtle)] bg-[var(--bg-elevated)] text-[var(--text-muted)]',
-			},
-		};
-
-	const current = styles[status];
-	return (
-		<span
-			className={`inline-flex shrink-0 items-center gap-1.5 rounded-full border px-2.5 py-0.5 font-mono text-[11px] font-medium ${current.badge}`}
-		>
-			<span className={`h-1.5 w-1.5 rounded-full ${current.dot}`} aria-hidden="true" />
-			{status}
-		</span>
-	);
-}
-
-export function Projects({ projectVersions }: { projectVersions: Record<string, ProjectVersion> }) {
-	const [selectedCategory, setSelectedCategory] = useState<ProjectCategory>('All');
-
-	const filteredProjects =
-		selectedCategory === 'All'
-			? PROJECTS
-			: PROJECTS.filter((project) => project.category === selectedCategory);
+export function Projects({ catalog }: { catalog: ProjectCatalog }) {
+	const [selectedLanguage, setSelectedLanguage] = useState<string | null>(null);
+	const languages = [...new Set(catalog.projects.flatMap((project) => project.languages))].sort();
+	const filteredProjects = selectedLanguage === null
+		? catalog.projects
+		: catalog.projects.filter((project) => project.languages.includes(selectedLanguage));
 
 	return (
 		<section id="projects" className="border-b border-[var(--border-subtle)] py-20 sm:py-24">
@@ -106,7 +22,7 @@ export function Projects({ projectVersions }: { projectVersions: Record<string, 
 							01 / Projects
 						</p>
 						<h2 className="mt-2.5 text-3xl font-semibold tracking-tight text-[var(--text-primary)] sm:text-4xl">
-							Featured Projects
+							Public Projects
 						</h2>
 						<p className="mt-3 text-base text-[var(--text-secondary)]">
 							Repositories from{' '}
@@ -133,31 +49,33 @@ export function Projects({ projectVersions }: { projectVersions: Record<string, 
 					</a>
 				</div>
 
-				{/* Category Filter Tabs */}
-				<div
-					className="mt-8 flex flex-wrap gap-2"
-					role="group"
-					aria-label="Filter projects by category"
-				>
-					{PROJECT_CATEGORIES.map((category) => {
-						const active = selectedCategory === category;
-						return (
-							<button
-								key={category}
-								type="button"
-								aria-pressed={active}
-								onClick={() => setSelectedCategory(category)}
-								className={`rounded-lg border px-3 py-1.5 text-xs font-medium transition-colors cursor-pointer ${
-									active
-										? 'border-[var(--accent)] bg-[var(--accent-soft)] text-[var(--text-primary)]'
-										: 'border-[var(--border-subtle)] bg-[var(--bg-secondary)] text-[var(--text-secondary)] hover:border-[var(--border-strong)] hover:text-[var(--text-primary)]'
-								}`}
-							>
-								{category}
-							</button>
-						);
-					})}
-				</div>
+				{/* Language filters */}
+				{languages.length > 0 && (
+					<div
+						className="mt-8 flex flex-wrap gap-2"
+						role="group"
+						aria-label="Filter projects by language"
+					>
+						{[null, ...languages].map((language) => {
+							const active = selectedLanguage === language;
+							return (
+								<button
+									key={language ?? 'all'}
+									type="button"
+									aria-pressed={active}
+									onClick={() => setSelectedLanguage(language)}
+									className={`rounded-lg border px-3 py-1.5 text-xs font-medium transition-colors cursor-pointer ${
+										active
+											? 'border-[var(--accent)] bg-[var(--accent-soft)] text-[var(--text-primary)]'
+											: 'border-[var(--border-subtle)] bg-[var(--bg-secondary)] text-[var(--text-secondary)] hover:border-[var(--border-strong)] hover:text-[var(--text-primary)]'
+									}`}
+								>
+									{language ?? 'All'}
+								</button>
+							);
+						})}
+					</div>
+				)}
 
 				{/* Project Cards Grid */}
 				<div className="mt-8 grid gap-5 sm:grid-cols-2 lg:grid-cols-3">
@@ -177,47 +95,48 @@ export function Projects({ projectVersions }: { projectVersions: Record<string, 
 								<div className="flex items-start justify-between gap-3">
 									<div className="flex min-w-0 items-center gap-3">
 										<div className="flex h-9 w-9 shrink-0 items-center justify-center rounded-lg border border-[var(--border-subtle)] bg-[var(--bg-elevated)]">
-											<ProjectIcon icon={project.icon} />
+											<FolderGit2 className="h-4 w-4 text-[var(--accent)]" aria-hidden="true" />
 										</div>
 										<div className="min-w-0">
 											<h3 className="truncate font-mono text-sm font-semibold text-[var(--text-primary)]">
 												{project.name}
 											</h3>
-											<p className="truncate text-xs text-[var(--text-muted)]">
-												{project.category}
-											</p>
 										</div>
 									</div>
 
-									{projectVersions[project.id]?.version ? (
-									<span className="shrink-0 font-mono text-xs text-[var(--text-muted)]">
-										{`v${projectVersions[project.id]?.version}`}
-									</span>
-								) : !project.versionSource && <StatusBadge status={project.status} />}
+									{project.release && (
+										<span className="shrink-0 font-mono text-xs text-[var(--text-muted)]">
+											{`v${project.release.version}`}
+										</span>
+									)}
 								</div>
 
 								{/* Description */}
-								<p className="mt-4 text-sm leading-relaxed text-[var(--text-secondary)]">
-									{project.description}
-								</p>
+								{project.description && (
+									<p className="mt-4 text-sm leading-relaxed text-[var(--text-secondary)]">
+										{project.description}
+									</p>
+								)}
 
-								{projectVersions[project.id]?.status && (
+								{project.release && (
 									<p className="mt-3 text-xs leading-relaxed text-[var(--text-muted)]">
-										{projectVersions[project.id]?.status}
+										{project.release.status}
 									</p>
 								)}
 
 								{/* Tech Stack */}
-								<div className="mt-4 flex flex-wrap gap-1.5">
-									{project.stack.map((tech) => (
-										<span
-											key={tech}
-											className="rounded-md border border-[var(--border-subtle)] bg-[var(--bg-primary)] px-2 py-0.5 font-mono text-[11px] text-[var(--text-secondary)]"
-										>
-											{tech}
-										</span>
-									))}
-								</div>
+								{project.languages.length > 0 && (
+									<div className="mt-4 flex flex-wrap gap-1.5">
+										{project.languages.map((tech) => (
+											<span
+												key={tech}
+												className="rounded-md border border-[var(--border-subtle)] bg-[var(--bg-primary)] px-2 py-0.5 font-mono text-[11px] text-[var(--text-secondary)]"
+											>
+												{tech}
+											</span>
+										))}
+									</div>
+								)}
 							</div>
 
 							{/* Bottom Row: Stars + Links */}
@@ -232,65 +151,40 @@ export function Projects({ projectVersions }: { projectVersions: Record<string, 
 								</span>
 
 								<div className="flex items-center gap-3">
-									{project.isPrivate ? (
-										<span className="inline-flex items-center gap-1.5 font-mono text-[11px] text-[var(--text-muted)]">
-											<Lock className="h-3 w-3" aria-hidden="true" />
-											<span>Private repository</span>
-										</span>
-									) : (
-										<>
-											{project.homepageUrl ? (
-												<a
-													href={project.homepageUrl}
-													target="_blank"
-													rel="noopener noreferrer"
-													className="inline-flex items-center gap-1 font-medium text-[var(--text-secondary)] transition-colors hover:text-[var(--text-primary)]"
-												>
-													<Globe className="h-3.5 w-3.5" aria-hidden="true" />
-													<span>Live</span>
-													<ArrowUpRight className="h-3 w-3" aria-hidden="true" />
-												</a>
-											) : project.docsUrl ? (
-												<a
-													href={project.docsUrl}
-													className="inline-flex items-center gap-1 font-medium text-[var(--text-secondary)] transition-colors hover:text-[var(--text-primary)]"
-												>
-													<BookOpen className="h-3.5 w-3.5" aria-hidden="true" />
-													<span>Docs</span>
-												</a>
-											) : null}
-											<a
-												href={project.githubUrl}
-												target="_blank"
-												rel="noopener noreferrer"
-												className="inline-flex items-center gap-1 font-medium text-[var(--text-primary)] transition-colors hover:text-[var(--accent)]"
-											>
-												<GitHubIcon size={13} />
-												<span>Repo</span>
-												<ArrowUpRight className="h-3 w-3" aria-hidden="true" />
-											</a>
-										</>
+									{project.homepageUrl && (
+										<a
+											href={project.homepageUrl}
+											target="_blank"
+											rel="noopener noreferrer"
+											className="inline-flex items-center gap-1 font-medium text-[var(--text-secondary)] transition-colors hover:text-[var(--text-primary)]"
+										>
+											<Globe className="h-3.5 w-3.5" aria-hidden="true" />
+											<span>Live</span>
+											<ArrowUpRight className="h-3 w-3" aria-hidden="true" />
+										</a>
 									)}
+									<a
+										href={project.githubUrl}
+										target="_blank"
+										rel="noopener noreferrer"
+										className="inline-flex items-center gap-1 font-medium text-[var(--text-primary)] transition-colors hover:text-[var(--accent)]"
+									>
+										<GitHubIcon size={13} />
+										<span>Repo</span>
+										<ArrowUpRight className="h-3 w-3" aria-hidden="true" />
+									</a>
 								</div>
 							</div>
 						</motion.article>
 					))}
 
-					{/* Empty State for Filtered Categories Without Repos Yet */}
+					{/* Empty catalog state */}
 					{filteredProjects.length === 0 && (
 						<div className="cairn-card sm:col-span-2 lg:col-span-3 flex flex-col items-start justify-between gap-4 rounded-xl border-dashed p-6 sm:flex-row sm:items-center">
 							<div>
-								<p className="font-mono text-xs uppercase tracking-wider text-[var(--text-muted)]">
-									{selectedCategory}
-								</p>
 								<h3 className="mt-1 text-base font-semibold text-[var(--text-primary)]">
-									No repositories in this category yet
+									{catalog.unavailable ? 'GitHub projects are temporarily unavailable' : 'No public repositories found'}
 								</h3>
-								<p className="mt-1 text-sm text-[var(--text-secondary)]">
-									Upcoming {selectedCategory.toLowerCase()} repositories will appear here as they are
-									added under{' '}
-									<span className="font-mono text-[var(--text-primary)]">github.com/cairnoss</span>.
-								</p>
 							</div>
 							<a
 								href={GITHUB_ORG_URL}
