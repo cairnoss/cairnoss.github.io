@@ -9,11 +9,11 @@ import { Navbar } from './Navbar';
 import { Projects } from './Projects';
 import { TechStack } from './TechStack';
 
-import type { ProjectVersion } from '../data/projectVersions';
+import type { ProjectCatalog } from '../data/githubProjects';
 
 const OBSERVED_SECTION_IDS = ['home', 'projects', 'about', 'community', 'blog'];
 
-export function CairnApp({ projectVersions }: { projectVersions: Record<string, ProjectVersion> }) {
+export function CairnApp({ projectCatalog }: { projectCatalog: ProjectCatalog }) {
 	const [activeSection, setActiveSection] = useState<string>('home');
 
 	useEffect(() => {
@@ -49,7 +49,7 @@ export function CairnApp({ projectVersions }: { projectVersions: Record<string, 
 				<Navbar activeSection={activeSection} />
 				<main id="main-content" className="flex-1">
 					<Hero />
-					<Projects projectVersions={projectVersions} />
+					<Projects catalog={projectCatalog} />
 					<About />
 					<TechStack />
 					<Community />

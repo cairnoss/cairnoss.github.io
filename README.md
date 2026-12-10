@@ -106,15 +106,15 @@ Pushes to the `main` branch automatically build and publish the static site to *
 ## SEO & Content Customization
 
 - **Deployment Domain**: Configured for `https://cairnoss.github.io/`. Update `site`/`base` in [astro.config.mjs](astro.config.mjs), `Sitemap:` in [public/robots.txt](public/robots.txt), and URLs in [public/site.webmanifest](public/site.webmanifest) if deploying under a different domain.
-- **Projects, Blog Posts, Community Links & Tech Stack**: Edit [src/data/cairnData.ts](src/data/cairnData.ts) (`PROJECTS` mirrors [github.com/cairnoss](https://github.com/cairnoss) with `Under Development` status and is structured for future GitHub REST API integration).
+- **Projects, Blog Posts, Community Links & Tech Stack**: Edit [src/data/cairnData.ts](src/data/cairnData.ts).
 - **Brand Emblem & Favicon**: Replace [public/logo_transparent.png](public/logo_transparent.png) to update the navbar, hero strip, footer, Open Graph image, web manifest icon, and browser icon simultaneously.
 
 ## Contributing
 
 Contributions, issues, and feature ideas are welcome at [github.com/CairnOSS](https://github.com/CairnOSS).
 
-## Project status
+## Public GitHub projects
 
-Each site build reads the version and status from `version.md` in Camora and TrueShh on `main` and Visnex on `development`.
+Each site build discovers public repositories from the CairnOSS GitHub profile. The cards use repository metadata for names, descriptions, links, and stars. The Languages endpoint supplies the stack tags and language filters.
 
-The build fetches public files from GitHub without authentication. If a file returns HTTP 404, its project card stays visible without version or status details. Rebuild the site to pick up status changes.
+Version and status come from public `version.md` files on each repository’s default branch. Visnex uses `development`, where its version file lives. A missing version file leaves the card visible without version or status. All requests are unauthenticated. Rebuild the site to refresh project data.

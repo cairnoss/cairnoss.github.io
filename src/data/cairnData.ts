@@ -4,43 +4,6 @@ export interface NavLink {
 	href: string;
 }
 
-export type ProjectCategory =
-	| 'All'
-	| 'Web & Platform'
-	| 'Developer Tools'
-	| 'Infrastructure'
-	| 'Desktop Applications'
-	| 'Automation'
-	| 'Open Source Libraries';
-
-export type ProjectStatus = 'Under Development' | 'Active' | 'Experimental' | 'Archived';
-
-export type ProjectIconKey =
-	| 'globe'
-	| 'terminal'
-	| 'layers'
-	| 'app-window'
-	| 'workflow'
-	| 'package'
-	| 'cpu';
-
-export interface Project {
-	id: string;
-	name: string;
-	fullName: string;
-	category: Exclude<ProjectCategory, 'All'>;
-	status: ProjectStatus;
-	description: string;
-	stack: string[];
-	stars: number;
-	isPrivate?: boolean;
-	githubUrl: string;
-	homepageUrl?: string;
-	docsUrl?: string;
-	versionSource?: { repository: string; branch: string };
-	icon: ProjectIconKey;
-}
-
 export interface Principle {
 	number: string;
 	title: string;
@@ -93,77 +56,6 @@ export const NAV_LINKS: NavLink[] = [
 	{ id: 'about', label: 'About', href: '#about' },
 	{ id: 'community', label: 'Community', href: '#community' },
 	{ id: 'blog', label: 'Blog', href: '#blog' },
-];
-
-export const PROJECT_CATEGORIES: ProjectCategory[] = [
-	'All',
-	'Web & Platform',
-	'Developer Tools',
-	'Infrastructure',
-	'Desktop Applications',
-	'Automation',
-	'Open Source Libraries',
-];
-
-export const PROJECTS: Project[] = [
-	{
-		id: 'camora',
-		name: 'Camora',
-		fullName: 'cairnoss/Camora',
-		category: 'Infrastructure',
-		status: 'Under Development',
-		description: 'A self-hosted video router for cameras, screens, media files, and network streams.',
-		stack: ['Rust', 'FFmpeg'],
-		stars: 0,
-		githubUrl: 'https://github.com/cairnoss/Camora',
-		versionSource: { repository: 'cairnoss/Camora', branch: 'main' },
-		icon: 'layers',
-	},
-	{
-		id: 'visnex',
-		versionSource: { repository: 'cairnoss/Visnex', branch: 'development' },
-		name: 'Visnex',
-		fullName: 'cairnoss/Visnex',
-		category: 'Developer Tools',
-		status: 'Under Development',
-		description:
-			'Python project currently in pre-release development at CairnOSS. Repository details will open up here once publicly released.',
-		stack: ['Python'],
-		stars: 0,
-		isPrivate: true,
-		githubUrl: 'https://github.com/cairnoss',
-		icon: 'cpu',
-	},
-	{
-		id: 'cairnoss-github-io',
-		name: 'cairnoss.github.io',
-		fullName: 'cairnoss/cairnoss.github.io',
-		category: 'Web & Platform',
-		status: 'Under Development',
-		description:
-			'Official CairnOSS open-source portal built with Astro, React, TypeScript, and Tailwind CSS to showcase our projects and community.',
-		stack: ['TypeScript', 'Astro', 'CSS'],
-		stars: 0,
-		isPrivate: false,
-		githubUrl: 'https://github.com/cairnoss/cairnoss.github.io',
-		homepageUrl: 'https://cairnoss.github.io/',
-		icon: 'globe',
-	},
-	{
-		id: 'trueshh',
-		versionSource: { repository: 'cairnoss/TrueShh', branch: 'main' },
-		name: 'TrueShh',
-		fullName: 'cairnoss/TrueShh',
-		category: 'Developer Tools',
-		status: 'Under Development',
-		description:
-			'A modern, lightning-fast SSH client. Secure connections, beautiful UI, and effortless server management.',
-		stack: ['TypeScript'],
-		stars: 0,
-		isPrivate: true,
-		githubUrl: 'https://github.com/cairnoss',
-		icon: 'terminal',
-	},
 ];
 
 export const PRINCIPLES: Principle[] = [
