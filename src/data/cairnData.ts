@@ -37,6 +37,7 @@ export interface Project {
 	githubUrl: string;
 	homepageUrl?: string;
 	docsUrl?: string;
+	versionSource?: { repository: string; branch: string };
 	icon: ProjectIconKey;
 }
 
@@ -104,14 +105,23 @@ export const PROJECT_CATEGORIES: ProjectCategory[] = [
 	'Open Source Libraries',
 ];
 
-/**
- * Statically reflects the three repositories from https://github.com/cairnoss,
- * keeping all projects marked as "Under Development" until dynamic GitHub API
- * integration is added.
- */
 export const PROJECTS: Project[] = [
 	{
+		id: 'camora',
+		name: 'Camora',
+		fullName: 'cairnoss/Camora',
+		category: 'Infrastructure',
+		status: 'Under Development',
+		description: 'A self-hosted video router for cameras, screens, media files, and network streams.',
+		stack: ['Rust', 'FFmpeg'],
+		stars: 0,
+		githubUrl: 'https://github.com/cairnoss/Camora',
+		versionSource: { repository: 'cairnoss/Camora', branch: 'main' },
+		icon: 'layers',
+	},
+	{
 		id: 'visnex',
+		versionSource: { repository: 'cairnoss/Visnex', branch: 'development' },
 		name: 'Visnex',
 		fullName: 'cairnoss/Visnex',
 		category: 'Developer Tools',
@@ -141,6 +151,7 @@ export const PROJECTS: Project[] = [
 	},
 	{
 		id: 'trueshh',
+		versionSource: { repository: 'cairnoss/TrueShh', branch: 'main' },
 		name: 'TrueShh',
 		fullName: 'cairnoss/TrueShh',
 		category: 'Developer Tools',

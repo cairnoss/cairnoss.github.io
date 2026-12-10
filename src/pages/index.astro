@@ -1,8 +1,11 @@
 ---
 import { CairnApp } from '../components/CairnApp';
+import { loadProjectVersions } from '../data/projectVersions';
 import Layout from '../layouts/Layout.astro';
+
+const projectVersions = await loadProjectVersions(process.env.PROJECT_STATUS_TOKEN);
 ---
 
 <Layout>
-	<CairnApp client:load />
+	<CairnApp client:load projectVersions={projectVersions} />
 </Layout>
