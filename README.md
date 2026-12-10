@@ -112,3 +112,9 @@ Pushes to the `main` branch automatically build and publish the static site to *
 ## Contributing
 
 Contributions, issues, and feature ideas are welcome at [github.com/CairnOSS](https://github.com/CairnOSS).
+
+## Project status
+
+Each site build reads the version and status from `version.md` in Camora and TrueShh on `main` and Visnex on `development`.
+
+For private repositories, set the portfolio repository’s `PROJECT_STATUS_TOKEN` Actions secret to a fine-grained token with read-only Contents access to the three project repositories. Set the same environment variable for local builds. The site renders only the version and status fields, so keep those fields suitable for the public portfolio. If GitHub is unavailable, the site labels its bundled snapshot as the last known status. Rebuild the site to pick up status changes.

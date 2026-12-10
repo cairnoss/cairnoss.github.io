@@ -21,6 +21,7 @@ import {
 	type ProjectIconKey,
 	type ProjectStatus,
 } from '../data/cairnData';
+import type { ProjectVersion } from '../data/projectVersions';
 import { GitHubIcon } from './TechIcons';
 
 function ProjectIcon({ icon }: { icon: ProjectIconKey }) {
@@ -87,7 +88,7 @@ function StatusBadge({ status }: { status: ProjectStatus }) {
 	);
 }
 
-export function Projects() {
+export function Projects({ projectVersions }: { projectVersions: Record<string, ProjectVersion> }) {
 	const [selectedCategory, setSelectedCategory] = useState<ProjectCategory>('All');
 
 	const filteredProjects =
@@ -117,7 +118,7 @@ export function Projects() {
 							>
 								github.com/cairnoss
 							</a>
-							, currently under active development.
+							.
 						</p>
 					</div>
 
@@ -128,7 +129,7 @@ export function Projects() {
 						className="inline-flex items-center gap-2 self-start rounded-lg border border-[var(--border-subtle)] bg-[var(--bg-secondary)] px-3 py-1.5 font-mono text-xs text-[var(--text-muted)] transition-colors hover:border-[var(--border-strong)] hover:text-[var(--text-primary)]"
 					>
 						<span className="h-1.5 w-1.5 rounded-full bg-amber-500" aria-hidden="true" />
-						<span>github.com/cairnoss · All projects under development</span>
+						<span>github.com/cairnoss</span>
 					</a>
 				</div>
 
@@ -188,13 +189,24 @@ export function Projects() {
 										</div>
 									</div>
 
-									<StatusBadge status={project.status} />
+									{project.versionSource ? (
+									<span className="shrink-0 font-mono text-xs text-[var(--text-muted)]">
+										{projectVersions[project.id] && `v${projectVersions[project.id].version}`}
+									</span>
+								) : <StatusBadge status={project.status} />}
 								</div>
 
 								{/* Description */}
 								<p className="mt-4 text-sm leading-relaxed text-[var(--text-secondary)]">
 									{project.description}
 								</p>
+
+								{project.versionSource && (
+									<p className="mt-3 text-xs leading-relaxed text-[var(--text-muted)]">
+										{projectVersions[project.id]?.cached && 'Last known status · '}
+										{projectVersions[project.id]?.status ?? 'Current status unavailable'}
+									</p>
+								)}
 
 								{/* Tech Stack */}
 								<div className="mt-4 flex flex-wrap gap-1.5">
@@ -224,7 +236,7 @@ export function Projects() {
 									{project.isPrivate ? (
 										<span className="inline-flex items-center gap-1.5 font-mono text-[11px] text-[var(--text-muted)]">
 											<Lock className="h-3 w-3" aria-hidden="true" />
-											<span>Private · Pre-release</span>
+											<span>Private repository</span>
 										</span>
 									) : (
 										<>
