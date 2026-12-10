@@ -117,4 +117,4 @@ Contributions, issues, and feature ideas are welcome at [github.com/CairnOSS](ht
 
 Each site build reads the version and status from `version.md` in Camora and TrueShh on `main` and Visnex on `development`.
 
-For private repositories, set the portfolio repository’s `PROJECT_STATUS_TOKEN` Actions secret to a fine-grained token with read-only Contents access to the three project repositories. Set the same environment variable for local builds. The site renders only the version and status fields, so keep those fields suitable for the public portfolio. If GitHub is unavailable, the site labels its bundled snapshot as the last known status. Rebuild the site to pick up status changes.
+The build fetches public files from GitHub without authentication. If a file returns HTTP 404, its project card stays visible without version or status details. Rebuild the site to pick up status changes.

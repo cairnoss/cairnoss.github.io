@@ -189,11 +189,11 @@ export function Projects({ projectVersions }: { projectVersions: Record<string, 
 										</div>
 									</div>
 
-									{project.versionSource ? (
+									{projectVersions[project.id]?.version ? (
 									<span className="shrink-0 font-mono text-xs text-[var(--text-muted)]">
-										{projectVersions[project.id] && `v${projectVersions[project.id].version}`}
+										{`v${projectVersions[project.id]?.version}`}
 									</span>
-								) : <StatusBadge status={project.status} />}
+								) : !project.versionSource && <StatusBadge status={project.status} />}
 								</div>
 
 								{/* Description */}
@@ -201,10 +201,9 @@ export function Projects({ projectVersions }: { projectVersions: Record<string, 
 									{project.description}
 								</p>
 
-								{project.versionSource && (
+								{projectVersions[project.id]?.status && (
 									<p className="mt-3 text-xs leading-relaxed text-[var(--text-muted)]">
-										{projectVersions[project.id]?.cached && 'Last known status · '}
-										{projectVersions[project.id]?.status ?? 'Current status unavailable'}
+										{projectVersions[project.id]?.status}
 									</p>
 								)}
 
